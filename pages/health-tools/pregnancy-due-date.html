@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pregnancy Due Date Estimator — HealthWise</title>
+<meta name="description" content="Estimate pregnancy due date from last menstrual period (Naegele's rule).">
+<link rel="stylesheet" href="../../css/main.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/articles.css">
+<link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main" class="container article">
+  <h1>Pregnancy Due Date Estimator</h1>
+  <div class="card">
+    <label class="field"><span>First day of last menstrual period</span><input id="pd-lmp" class="input" type="date"></label>
+    <button id="pd-calc" class="btn btn--primary" style="margin-top:12px;">Estimate Due Date</button>
+    <div id="pd-result" style="margin-top:16px;"></div>
+  </div>
+  <section class="tool-content">
+    <h2>How the estimate is made</h2>
+    <p>Naegele's rule adds 280 days to the first day of the last menstrual period. It assumes an average 28-day cycle and regular ovulation around day 14.</p>
+    <h2>What affects accuracy</h2>
+    <p>A date is less reliable when menstrual cycles are irregular or ovulation timing is uncertain. A clinician may adjust the estimate using ultrasound and early pregnancy measurements.</p>
+  </section>
+  <div class="callout callout--warning"><strong>Disclaimer:</strong> Naegele's rule gives an estimate based on a 28-day cycle. Your healthcare provider will give a more accurate due date using ultrasound and clinical assessment.</div>
+</main>
+<footer id="site-footer"></footer>
+<script type="module" src="../../js/app.js"></script>
+<script type="module">
+  import { initTheme } from '../../js/theme.js';
+  initTheme();
+  document.getElementById('pd-calc').addEventListener('click', () => {
+    const v = document.getElementById('pd-lmp').value;
+    if (!v) { document.getElementById('pd-result').innerHTML = '<p class="muted">Select a date.</p>'; return; }
+    const [year, month, day] = v.split('-').map(Number);
+    const d = new Date(year, month - 1, day);
+    if (d > new Date()) { document.getElementBy('pd-result').innerHTML = '<p class="muted" role="status">The first day of the last period cannot be in the future.</p>'; return; }
+    d.setDate(d.getDate() + 280);
+    document.getElementById('pd-result').innerHTML = `<p><strong>Estimated due date:</strong> ${d.toLocaleDateString()}</p>`;
+  });
+</script>
+</body>
+</html>

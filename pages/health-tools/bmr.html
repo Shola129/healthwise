@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMR Calculator — HealthWise</title>
+<meta name="description" content="Calculate Basal Metabolic Rate using the Mifflin-St Jeor equation.">
+<link rel="stylesheet" href="../../css/main.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/articles.css">
+<link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main" class="container article">
+  <h1>BMR Calculator</h1>
+  <div class="card">
+    <div class="form-grid">
+      <label class="field"><span>Age</span><input id="bmr-age" class="input" type="number" min="15" max="100"></label>
+      <label class="field"><span>Sex</span>
+        <select id="bmr-sex" class="input"><option value="male">Male</option><option value="female">Female</option></select>
+      </label>
+      <label class="field"><span>Height (cm)</span><input id="bmr-h" class="input" type="number" step="any"></label>
+      <label class="field"><span>Weight (kg)</span><input id="bmr-w" class="input" type="number" step="any"></label>
+    </div>
+    <button id="bmr-calc" class="btn btn--primary" style="margin-top:12px;">Calculate BMR</button>
+    <div id="bmr-result" style="margin-top:16px;"></div>
+  </div>
+  <section class="tool-content">
+    <h2>What BMR means</h2>
+    <p>Basal Metabolic Rate estimates the energy your body uses at complete rest for essential processes such as breathing, circulation and temperature regulation.</p>
+    <h2>How to interpret it</h2>
+    <p>A BMR estimate is only the resting baseline. Daily energy needs are usually higher after movement and digestion are included.</p>
+  </section>
+  <div class="callout callout--warning"><strong>Disclaimer:</strong> BMR is an estimate using the Mifflin-St Jeor equation. Individual needs vary. Consult a healthcare provider for personalised guidance.</div>
+</main>
+<footer id="site-footer"></footer>
+<script type="module" src="../../js/app.js"></script>
+<script type="module">
+  import { initTheme } from '../../js/theme.js';
+  initTheme();
+  document.getElementById('bmr-calc').addEventListener('click', () => {
+    const age = parseFloat(document.getElementById('bmr-age').value);
+    const sex = document.getElementById('bmr-sex').value;
+    const h = parseFloat(document.getElementById('bmr-h').value);
+    const w = parseFloat(document.getElementById('bmr-w').value);
+    if (!Number.isFinite(age) || !Number.isFinite(h) || !Number.isFinite(w) || age <= 0 || h <= 0 || w <= 0) { document.getElementById('bmr-result').innerHTML = '<p class="muted" role="status">Enter valid positive values.</p>'; return; }
+    const bmr = sex === 'male'
+      ? 10 * w + 6.25 * h - 5 * age + 5
+      : 10 * w + 6.25 * h - 5 * age - 161;
+    document.getElementById('bmr-result').innerHTML = `<p><strong>BMR:</strong> ${bmr.toFixed(0)} kcal/day</p><p class="muted">This is an estimate of energy used at rest.</p>`;
+  });
+</script>
+</body>
+</html>

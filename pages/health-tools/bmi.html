@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMI Calculator — HealthWise</title>
+<meta name="description" content="Calculate Body Mass Index (BMI). Educational estimate only.">
+<link rel="stylesheet" href="../../css/main.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/articles.css">
+<link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main" class="container article">
+  <h1>BMI Calculator</h1>
+  <div class="card">
+    <div class="form-grid">
+      <label class="field"><span>Height</span><input id="bmi-height" class="input" type="number" step="any" min="0" placeholder="e.g. 170"></label>
+      <label class="field"><span>Unit</span>
+        <select id="bmi-unit" class="input">
+          <option value="cm">Centimetres</option>
+          <option value="m">Metres</option>
+          <option value="ft">Feet (decimal, e.g. 5.5)</option>
+        </select>
+      </label>
+      <label class="field"><span>Weight</span><input id="bmi-weight" class="input" type="number" step="any" min="0" placeholder="e.g. 65"></label>
+      <label class="field"><span>Unit</span>
+        <select id="bmi-wunit" class="input">
+          <option value="kg">Kilograms</option>
+          <option value="lb">Pounds</option>
+        </select>
+      </label>
+    </div>
+    <button id="bmi-calc" class="btn btn--primary" style="margin-top:12px;">Calculate BMI</button>
+    <div id="bmi-result" style="margin-top:16px;"></div>
+  </div>
+  <section class="tool-content">
+    <h2>How BMI is calculated</h2>
+    <p>Body Mass Index compares weight with height using weight in kilograms divided by height in metres squared. The result is a screening reference, not a diagnosis.</p>
+    <h2>How to use this result</h2>
+    <p>Measure height without shoes and weight using a consistent scale. A result outside the general range can lead to useful conversations with a healthcare provider, especially when considered alongside waist size, diet, activity and medical history.</p>
+    <h2>Important limitations</h2>
+    <p>BMI may overestimate body fat in muscular people and underestimate it in older adults or people who have lost muscle. It may not be an appropriate single measure during pregnancy or for growing children.</p>
+  </section>
+  <div class="callout callout--warning"><strong>Disclaimer:</strong> BMI is a screening tool, not a diagnostic measure. It does not account for muscle mass, body composition or other factors. Consult a healthcare provider for individual guidance.</div>
+</main>
+<footer id="site-footer"></footer>
+<script type="module" src="../../js/app.js"></script>
+<script type="module">
+  import { initTheme } from '../../js/theme.js';
+  initTheme();
+  const btn = document.getElementById('bmi-calc');
+  btn.addEventListener('click', () => {
+    let h = parseFloat(document.getElementById('bmi-height').value);
+    const hu = document.getElementById('bmi-unit').value;
+    let w = parseFloat(document.getElementById('bmi-weight').value);
+    const wu = document.getElementById('bmi-wunit').value;
+    if (!Number.isFinite(h) || !Number.isFinite(w) || h <= 0 || w <= 0) { document.getElementById('bmi-result').innerHTML = '<p class="muted" role="status">Please enter valid height and weight.</p>'; return; }
+    if (hu === 'cm') h = h / 100;
+    else if (hu === 'ft') h = h * 0.3048;
+    if (wu === 'lb') w = w * 0.4536;
+    const bmi = w / (h * h);
+    let category = '';
+    if (bmi < 18.5) category = 'Underweight';
+    else if (bmi < 25) category = 'Normal range';
+    else if (bmi < 30) category = 'Overweight';
+    else category = 'Obese';
+    document.getElementById('bmi-result').innerHTML = `<p><strong>Your BMI:</strong> ${bmi.toFixed(1)}</p><p><strong>Category:</strong> ${category}</p><p class="muted">BMI categories are general references. Interpretation varies by individual and should be discussed with a healthcare provider.</p>`;
+  });
+</script>
+</body>
+</html>

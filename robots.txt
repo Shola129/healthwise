@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://healthplatform.example/sitemap.xml

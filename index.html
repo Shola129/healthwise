@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthWise — Understand Your Health</title>
+<meta name="description" content="Reliable health information, wellness guides and practical health resources. Learn about diseases, symptoms, prevention, nutrition and first aid.">
+<link rel="canonical" href="https://healthplatform.example/">
+<meta property="og:title" content="HealthWise — Understand Your Health">
+<meta property="og:description" content="Reliable health information and wellness resources for a global audience.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/articles.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"HealthWise","url":"https://healthplatform.example/","description":"Reliable health information and wellness resources."}
+</script>
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main">
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <h1>Understand Your Health. Make Better Decisions.</h1>
+        <p class="hero__desc">Explore reliable health information, practical wellness guides and educational resources to help you make informed decisions about your wellbeing.</p>
+        <form class="hero__search" id="hero-search-form" role="search">
+          <input type="search" id="hero-search-input" class="input" placeholder="Search health topics, conditions or symptoms…" aria-label="Search health topics">
+          <button type="submit" class="btn btn--primary">Search</button>
+        </form>
+        <div class="hero__chips">
+          <a href="pages/conditions/index.html" class="chip">Conditions</a>
+          <a href="pages/symptoms/index.html" class="chip">Symptoms</a>
+          <a href="pages/nutrition/index.html" class="chip">Nutrition</a>
+          <a href="pages/fitness/index.html" class="chip">Fitness</a>
+          <a href="pages/first-aid/index.html" class="chip">First Aid</a>
+          <a href="pages/health-tools/index.html" class="chip">Health Tools</a>
+        </div>
+      </div>
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero__art">
+          <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="160" cy="160" r="140" fill="#DBEAFE"/>
+            <circle cx="160" cy="160" r="100" fill="#BFDBFE"/>
+            <path d="M160 100v120M100 160h120" stroke="#2563EB" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="220" cy="100" r="16" fill="#0D9488"/>
+            <circle cx="100" cy="220" r="12" fill="#10B981"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container quick-start" aria-label="Quick access">
+    <a class="quick-start__item" href="pages/conditions/index.html">
+      <span class="quick-start__icon" aria-hidden="true">🩺</span>
+      <span><strong>Explore conditions</strong><small>Learn signs, risks and prevention</small></span>
+    </a>
+    <a class="quick-start__item" href="pages/health-tools/index.html">
+      <span class="quick-start__icon" aria-hidden="true">⚖️</span>
+      <span><strong>Use health tools</strong><small>Review practical estimates</small></span>
+    </a>
+    <a class="quick-start__item" href="pages/articles/index.html">
+      <span class="quick-start__icon" aria-hidden="true">📚</span>
+      <span><strong>Read trusted guides</strong><small>Browse source-linked articles</small></span>
+    </a>
+  </section>
+
+  <section class="container section">
+    <h2 class="section__title">Featured Health Categories</h2>
+    <div class="grid grid--4" id="category-grid"></div>
+  </section>
+
+  <div class="container"><div class="ad-slot" data-ad-position="home-middle"><span class="ad-label">Advertisement</span></div></div>
+
+  <section class="container section">
+    <h2 class="section__title">Featured Health Articles</h2>
+    <div class="grid grid--3" id="featured-articles"></div>
+  </section>
+
+  <section class="container section">
+    <h2 class="section__title">Popular Health Topics</h2>
+    <div class="grid grid--3" id="popular-topics"></div>
+  </section>
+
+  <section class="container section">
+    <h2 class="section__title">Prevention & Healthy Living</h2>
+    <div class="card">
+      <p>Prevention is at the heart of good health. Small, consistent habits — eating well, moving regularly, sleeping adequately, staying hydrated, and keeping up with recommended vaccinations — reduce the risk of many common conditions. Explore our guides on <a href="pages/nutrition/index.html">nutrition</a>, <a href="pages/fitness/index.html">fitness</a>, and <a href="pages/health-topics/index.html">health topics</a>.</p>
+    </div>
+  </section>
+
+  <section class="container section">
+    <h2 class="section__title">Frequently Asked Questions</h2>
+    <div id="home-faq"></div>
+  </section>
+
+  <section class="container section">
+    <div class="card newsletter">
+      <h2>Health Newsletter</h2>
+      <p>Save your interest in receiving future health updates on this device. This static demo does not send email.</p>
+      <form id="newsletter-form" class="newsletter__form">
+        <input type="email" id="newsletter-email" class="input" placeholder="your@email.com" required aria-label="Email address">
+        <button class="btn btn--primary" type="submit">Save Preference</button>
+      </form>
+      <p id="newsletter-msg" class="muted" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <div class="container"><div class="ad-slot" data-ad-position="home-bottom"><span class="ad-label">Advertisement</span></div></div>
+</main>
+<footer id="site-footer"></footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

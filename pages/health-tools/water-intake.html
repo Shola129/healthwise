@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water Intake Estimator — HealthWise</title>
+<meta name="description" content="Estimate daily water intake based on body weight and activity.">
+<link rel="stylesheet" href="../../css/main.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/articles.css">
+<link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main" class="container article">
+  <h1>Water Intake Estimator</h1>
+  <div class="card">
+    <div class="form-grid">
+      <label class="field"><span>Weight (kg)</span><input id="w-w" class="input" type="number" step="any"></label>
+      <label class="field"><span>Activity (minutes/day)</span><input id="w-a" class="input" type="number" min="0" value="30"></label>
+    </div>
+    <button id="w-calc" class="btn btn--primary" style="margin-top:12px;">Estimate Water Intake</button>
+    <div id="w-result" style="margin-top:16px;"></div>
+  </div>
+  <section class="tool-content">
+    <h2>How the estimate is calculated</h2>
+    <p>The calculation begins with body weight and adds fluid for recorded physical activity. It is a simple educational estimate rather than a replacement for fluid guidance.</p>
+    <h2>Factors that may change your needs</h2>
+    <p>Heat, humidity, fever, vomiting, diarrhoea, pregnancy, breastfeeding and certain medical conditions or medicines can increase or limit fluid needs. People with heart or kidney disease should follow clinician guidance.</p>
+  </section>
+  <div class="callout callout--warning"><strong>Disclaimer:</strong> Needs vary by climate, health and other factors. This is an educational estimate.</div>
+</main>
+<footer id="site-footer"></footer>
+<script type="module" src="../../js/app.js"></script>
+<script type="module">
+  import { initTheme } from '../../js/theme.js';
+  initTheme();
+  document.getElementById('w-calc').addEventListener('click', () => {
+    const w = parseFloat(document.getElementById('w-w').value);
+    const a = parseFloat(document.getElementById('w-a').value) || 0;
+    if (!Number.isFinite(w) || w <= 0 || a < 0) { document.getElementById('w-result').innerHTML = '<p class="muted" role="status">Enter a valid weight and activity duration.</p>'; return; }
+    const base = w * 30; // 30 ml per kg
+    const extra = (a / 30) * 350; // ~350 ml per 30 min activity
+    const total = base + extra;
+    document.getElementById('w-result').innerHTML = `<p><strong>Estimated daily water:</strong> ${(total / 1000).toFixed(2)} litres (${total.toFixed(0)} ml)</p>`;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://healthplatform.example/</loc></url>
+  <url><loc>https://healthplatform.example/about.html</loc></url>
+  <url><loc>https://healthplatform.example/contact.html</loc></url>
+  <url><loc>https://healthplatform.example/privacy-policy.html</loc></url>
+  <url><loc>https://healthplatform.example/terms.html</loc></url>
+  <url><loc>https://healthplatform.example/medical-disclaimer.html</loc></url>
+  <url><loc>https://healthplatform.example/pages/health-topics/index.html</loc></url>
+  <url><loc>https://healthplatform.example/pages/conditions/index.html</loc></url>
+  <url><loc>https://healthplatform.example/pages/symptoms/index.html</loc></url>
+  <url><loc>https://healthplatform.example/pages/nutrition/index.html</loc></url>
+  <url><loc>https://healthplatform.example/pages/fitness/index.html</loc></url>
+  <url><loc>https://healthplatform.example/pages/womens-health/index.html</loc></url>
+  <url><loc>https://healthplatform.example/pages/mens-health/index.html</loc></url>
+  <url><loc>https://healthplatform.example/pages/childrens-health/index.html</loc></url>
+  <url><loc>https://healthplatform.example/pages/first-aid/index.html</loc></url>
+  <url><loc>https://healthplatform.example/pages/health-tools/index.html</loc></url>
+  <url><loc>https://healthplatform.example/pages/articles/index.html</loc></url>
+</urlset>

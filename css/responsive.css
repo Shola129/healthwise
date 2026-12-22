@@ -1,0 +1,23 @@
+.mobile-nav { display: none; background: var(--white); border-bottom: 1px solid var(--border); }
+.mobile-nav.open { display: block; }
+.mobile-nav a { display: block; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border); color: var(--text); }
+.mobile-nav a:last-child { border-bottom: none; }
+.mobile-nav a:hover { background: var(--bg); text-decoration: none; }
+
+@media (max-width: 640px) {
+  .brand__logo { width: 174px; height: 52px; }
+  .hero { padding: var(--space-6) 0 var(--space-5); }
+  .hero__text h1 { font-size: 2rem; }
+  .hero__visual { display: none; }
+  .hero__search { flex-direction: column; }
+  .hero__search .btn { width: 100%; }
+  .card { padding: var(--space-4); }
+  .section { padding: var(--space-5) var(--space-3); }
+  .newsletter__form { flex-direction: column; }
+  .newsletter__form .btn { width: 100%; }
+  .article__hero { height: 160px; font-size: 3rem; }
+}
+
+@media (max-width: 760px) {
+  .quick-start { grid-template-columns: 1fr; }
+}

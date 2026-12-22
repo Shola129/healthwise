@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Age Calculator — HealthWise</title>
+<meta name="description" content="Calculate your age from your date of birth.">
+<link rel="stylesheet" href="../../css/main.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/articles.css">
+<link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main" class="container article">
+  <h1>Age Calculator</h1>
+  <div class="card">
+    <label class="field"><span>Date of birth</span><input id="age-dob" class="input" type="date"></label>
+    <button id="age-calc" class="btn btn--primary" style="margin-top:12px;">Calculate Age</button>
+    <div id="age-result" style="margin-top:16px;"></div>
+  </div>
+  <section class="tool-content">
+    <h2>How the result is calculated</h2>
+    <p>The calculator compares the date of birth with today's date and adjusts for whether the birthday has occurred this year. The day count is also calculated in elapsed calendar days.</p>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script type="module" src="../../js/app.js"></script>
+<script type="module">
+  import { initTheme } from '../../js/theme.js';
+  initTheme();
+  document.getElementById('age-calc').addEventListener('click', () => {
+    const v = document.getElementById('age-dob').value;
+    if (!v) { document.getElementById('age-result').innerHTML = '<p class="muted">Select a date.</p>'; return; }
+    const [year, month, day] = v.split('-').map(Number);
+    const dob = new Date(year, month - 1, day);
+    const now = new Date();
+    if (dob > now) { document.getElementById('age-result').innerHTML = '<p class="muted" role="status">Date of birth cannot be in the future.</p>'; return; }
+    let age = now.getFullYear() - dob.getFullYear();
+    const m = now.getMonth() - dob.getMonth();
+    if (m < 0 || (m === 0 && now.getDate() < dob.getDate())) age--;
+    const days = Math.floor((now - dob) / (1000 * 60 * 60 * 24));
+    document.getElementById('age-result').innerHTML = `<p><strong>Age:</strong> ${age} years</p><p class="muted">(${days.toLocaleString()} days)</p>`;
+  });
+</script>
+</body>
+</html>

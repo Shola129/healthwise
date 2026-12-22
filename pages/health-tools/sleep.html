@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sleep Duration Calculator — HealthWise</title>
+<meta name="description" content="Calculate your sleep duration from bedtime and wake time.">
+<link rel="stylesheet" href="../../css/main.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/articles.css">
+<link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main" class="container article">
+  <h1>Sleep Duration Calculator</h1>
+  <div class="card">
+    <div class="form-grid">
+      <label class="field"><span>Bedtime</span><input id="sleep-bed" class="input" type="time" value="22:30"></label>
+      <label class="field"><span>Wake time</span><input id="sleep-wake" class="input" type="time" value="06:30"></label>
+    </div>
+    <button id="sleep-calc" class="btn btn--primary" style="margin-top:12px;">Calculate Sleep Duration</button>
+    <div id="sleep-result" style="margin-top:16px;"></div>
+  </div>
+  <section class="tool-content">
+    <h2>How sleep duration is measured</h2>
+    <p>The calculator subtracts the bedtime from the wake time and automatically moves to the next day when wake time is earlier than bedtime.</p>
+    <h2>Putting the result in context</h2>
+    <p>Duration is important, but sleep quality, consistency and daytime alertness matter too. Adults commonly need 7–9 hours per night, although individual needs vary.</p>
+  </section>
+  <div class="callout callout--warning"><strong>Note:</strong> Sleep needs vary by age and individual. Most adults need 7–9 hours per night (WHO/NHS guidance).</div>
+</main>
+<footer id="site-footer"></footer>
+<script type="module" src="../../js/app.js"></script>
+<script type="module">
+  import { initTheme } from '../../js/theme.js';
+  initTheme();
+  document.getElementById('sleep-calc').addEventListener('click', () => {
+    const bed = document.getElementById('sleep-bed').value;
+    const wake = document.getElementById('sleep-wake').value;
+    if (!bed || !wake) { document.getElementById('sleep-result').innerHTML = '<p class="muted">Enter both times.</p>'; return; }
+    const [bh, bm] = bed.split(':').map(Number);
+    const [wh, wm] = wake.split(':').map(Number);
+    let mins = (wh * 60 + wm) - (bh * 60 + bm);
+    if (mins < 0) mins += 24 * 60;
+    const h = Math.floor(mins / 60), m = mins % 60;
+    document.getElementById('sleep-result').innerHTML = `<p><strong>Sleep duration:</strong> ${h}h ${m}m</p>`;
+  });
+</script>
+</body>
+</html>

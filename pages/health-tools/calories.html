@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Calorie Needs — HealthWise</title>
+<meta name="description" content="Estimate daily calorie needs based on BMR and activity level.">
+<link rel="stylesheet" href="../../css/main.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/articles.css">
+<link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main" class="container article">
+  <h1>Daily Calorie Needs</h1>
+  <div class="card">
+    <div class="form-grid">
+      <label class="field"><span>Age</span><input id="cal-age" class="input" type="number" min="15" max="100"></label>
+      <label class="field"><span>Sex</span>
+        <select id="cal-sex" class="input"><option value="male">Male</option><option value="female">Female</option></select>
+      </label>
+      <label class="field"><span>Height (cm)</span><input id="cal-h" class="input" type="number" step="any"></label>
+      <label class="field"><span>Weight (kg)</span><input id="cal-w" class="input" type="number" step="any"></label>
+      <label class="field field--wide"><span>Activity level</span>
+        <select id="cal-activity" class="input">
+          <option value="1.2">Sedentary (little or no exercise)</option>
+          <option value="1.375">Lightly active (1–3 days/week)</option>
+          <option value="1.55">Moderately active (3–5 days/week)</option>
+          <option value="1.725">Very active (6–7 days/week)</option>
+          <option value="1.9">Extra active (physical job or training)</option>
+        </select>
+      </label>
+    </div>
+    <button id="cal-calc" class="btn btn--primary" style="margin-top:12px;">Estimate Daily Calories</button>
+    <div id="cal-result" style="margin-top:16px;"></div>
+  </div>
+  <section class="tool-content">
+    <h2>How the estimate works</h2>
+    <p>This tool combines an estimated basal metabolic rate with an activity factor representing typical weekly movement and work.</p>
+    <h2>Using the result safely</h2>
+    <p>Use the estimate as a starting point, not a rigid target. Illness, medication, growth, pregnancy, breastfeeding and weight-management goals can change individual needs.</p>
+  </section>
+  <div class="callout callout--warning"><strong>Disclaimer:</strong> This estimate uses the Mifflin-St Jeor equation and is for education only. Individual needs vary.</div>
+</main>
+<footer id="site-footer"></footer>
+<script type="module" src="../../js/app.js"></script>
+<script type="module">
+  import { initTheme } from '../../js/theme.js';
+  initTheme();
+  document.getElementById('cal-calc').addEventListener('click', () => {
+    const age = parseFloat(document.getElementById('cal-age').value);
+    const sex = document.getElementById('cal-sex').value;
+    const h = parseFloat(document.getElementById('cal-h').value);
+    const w = parseFloat(document.getElementById('cal-w').value);
+    const act = parseFloat(document.getElementById('cal-activity').value);
+    if (!Number.isFinite(age) || !Number.isFinite(h) || !Number.isFinite(w) || age <= 0 || h <= 0 || w <= 0) { document.getElementById('cal-result').innerHTML = '<p class="muted" role="status">Enter valid positive values.</p>'; return; }
+    const bmr = sex === 'male' ? 10 * w + 6.25 * h - 5 * age + 5 : 10 * w + 6.25 * h - 5 * age - 161;
+    const tdee = bmr * act;
+    document.getElementById('cal-result').innerHTML = `<p><strong>Estimated daily calories:</strong> ${tdee.toFixed(0)} kcal/day</p><p class="muted">Based on BMR × activity factor.</p>`;
+  });
+</script>
+</body>
+</html>

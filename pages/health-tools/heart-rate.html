@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heart Rate Zones Calculator — HealthWise</title>
+<meta name="description" content="Estimate target heart rate zones from age using the Karvonen formula.">
+<link rel="stylesheet" href="../../css/main.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/articles.css">
+<link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main" class="container article">
+  <h1>Heart Rate Zones</h1>
+  <div class="card">
+    <div class="form-grid">
+      <label class="field"><span>Age</span><input id="hr-age" class="input" type="number" min="10" max="100"></label>
+      <label class="field"><span>Resting heart rate (optional)</span><input id="hr-rest" class="input" type="number" min="30" max="120" placeholder="e.g. 65"></label>
+    </div>
+    <button id="hr-calc" class="btn btn--primary" style="margin-top:12px;">Calculate Zones</button>
+    <div id="hr-result" style="margin-top:16px;"></div>
+  </div>
+  <section class="tool-content">
+    <h2>How training zones are estimated</h2>
+    <p>This calculator uses age to estimate maximum heart rate and, when entered, resting heart rate to apply the Karvonen reserve method.</p>
+    <h2>Using the zones</h2>
+    <p>Lower-intensity zones may suit warm-ups and recovery, while higher zones require greater fitness. A heart-rate target is not always appropriate for people taking heart or blood-pressure medicines.</p>
+  </section>
+  <div class="callout callout--warning"><strong>Disclaimer:</strong> Heart rate estimates are based on age and the Karvonen formula. Consult a healthcare provider before starting new exercise programmes, especially if you have a heart condition.</div>
+</main>
+<footer id="site-footer"></footer>
+<script type="module" src="../../js/app.js"></script>
+<script type="module">
+  import { initTheme } from '../../js/theme.js';
+  initTheme();
+  document.getElementById('hr-calc').addEventListener('click', () => {
+    const age = parseFloat(document.getElementById('hr-age').value);
+    if (!Number.isFinite(age) || age <= 0 || age > 120) { document.getElementById('hr-result').innerHTML = '<p class="muted" role="status">Enter an age between 1 and 120.</p>'; return; }
+    const restInput = parseFloat(document.getElementById('hr-rest').value);
+    if (Number.isFinite(restInput) && (restInput < 30 || restInput > 120)) {
+      document.getElementById('hr-result').innerHTML = '<p class="muted" role="status">Enter a resting heart rate from 30 to 120 bpm, or leave it blank.</p>';
+      return;
+    }
+    const rest = Number.isFinite(restInput) ? restInput : 70;
+    const maxHR = 220 - age;
+    const reserve = maxHR - rest;
+    const zones = [
+      { n: 'Zone 1 (50–60%)', lo: 0.5, hi: 0.6 },
+      { n: 'Zone 2 (60–70%)', lo: 0.6, hi: 0.7 },
+      { n: 'Zone 3 (70–80%)', lo: 0.7, hi: 0.8 },
+      { n: 'Zone 4 (80–90%)', lo: 0.8, hi: 0.9 },
+      { n: 'Zone 5 (90–100%)', lo: 0.9, hi: 1.0 }
+    ];
+    document.getElementById('hr-result').innerHTML = `<p><strong>Estimated max heart rate:</strong> ${maxHR.toFixed(0)} bpm</p>${zones.map(z => `<p>${z.n}: ${(rest + reserve * z.lo).toFixed(0)}–${(rest + reserve * z.hi).toFixed(0)} bpm</p>`).join('')}`;
+  });
+</script>
+</body>
+</html>
