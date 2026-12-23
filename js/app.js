@@ -8,6 +8,27 @@ import { initBookmarks } from './bookmarks.js';
 function isInPages() { return location.pathname.includes('/pages/'); }
 function base() { return isInPages() ? '../../' : ''; }
 
+function initBrandReferences() {
+  const b = base();
+  const favicon = document.querySelector('link[rel="icon"]') || document.createElement('link');
+  favicon.rel = 'icon';
+  favicon.type = 'image/svg+xml';
+  favicon.href = b + 'assets/images/branding/favicon.svg';
+  if (!favicon.isConnected) document.head.appendChild(favicon);
+
+  const manifest = document.querySelector('link[rel="manifest"]') || document.createElement('link');
+  manifest.rel = 'manifest';
+  manifest.href = b + 'site.webmanifest';
+  if (!manifest.isConnected) document.head.appendChild(manifest);
+
+  if (!document.querySelector('meta[name="theme-color"]')) {
+    const theme = document.createElement('meta');
+    theme.name = 'theme-color';
+    theme.content = '#123B79';
+    document.head.appendChild(theme);
+  }
+}
+
 function renderHeader() {
   const el = document.getElementById('site-header');
   if (!el) return;
@@ -27,7 +48,7 @@ function renderHeader() {
   el.innerHTML = `
     <div class="header-inner">
       <a class="brand" href="${b}index.html" aria-label="HealthWise home">
-        <img class="brand__logo" src="${b}assets/images/healthwise-logo.png" alt="HealthWise — Learn, Care, Live Better">
+        <img class="brand__logo" src="${b}assets/images/branding/logo-light.svg" alt="HealthWise — Learn, Care, Live Better">
       </a>
       <nav class="desktop-nav" aria-label="Main">
         ${links.map(l => `<a href="${l.href}" ${current === l.href.split('/').pop() ? 'aria-current="page"' : ''}>${l.label}</a>`).join('')}
@@ -62,26 +83,27 @@ function renderFooter() {
     <div class="footer-inner">
       <div class="footer-col">
         <a class="footer-brand" href="${b}index.html" aria-label="HealthWise home">
-          <img class="footer-logo" src="${b}assets/images/healthwise-logo.png" alt="HealthWise — Learn, Care, Live Better" loading="lazy">
+          <img class="footer-logo" src="${b}assets/images/branding/logo-dark.svg" alt="HealthWise — Learn, Care, Live Better" loading="lazy">
         </a>
         <p>Reliable health information for a global audience. Content sourced from WHO, CDC, NHS and MedlinePlus.</p>
       </div>
       <div class="footer-col">
-        <h4>Categories</h4>
+        <h4>Product</h4>
         <ul>
           <li><a href="${b}pages/conditions/index.html">Conditions</a></li>
           <li><a href="${b}pages/symptoms/index.html">Symptoms</a></li>
           <li><a href="${b}pages/nutrition/index.html">Nutrition</a></li>
           <li><a href="${b}pages/fitness/index.html">Fitness</a></li>
+          <li><a href="${b}pages/health-tools/index.html">Health Tools</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Resources</h4>
+        <h4>Information</h4>
         <ul>
-          <li><a href="${b}pages/health-tools/index.html">Health Tools</a></li>
           <li><a href="${b}pages/articles/index.html">Articles</a></li>
           <li><a href="${b}about.html">About Us</a></li>
           <li><a href="${b}contact.html">Contact</a></li>
+          <li><a href="${b}pages/health-topics/index.html">Health Topics</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -183,6 +205,7 @@ function initHeroSearch() {
 }
 
 // Bootstrap
+initBrandReferences();
 initTheme();
 renderHeader();
 renderFooter();

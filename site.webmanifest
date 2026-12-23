@@ -1,0 +1,17 @@
+{
+  "name": "HealthWise",
+  "short_name": "HealthWise",
+  "description": "Reliable health information and educational health tools.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F5F8FC",
+  "theme_color": "#123B79",
+  "icons": [
+    {
+      "src": "assets/images/branding/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

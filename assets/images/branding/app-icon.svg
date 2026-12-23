@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="HealthWise app icon">
+  <rect width="512" height="512" rx="112" fill="#123B79"/>
+  <path d="M256 430C172 381 86 307 86 199c0-65 47-117 111-117 27 0 48 10 59 29 11-19 32-29 59-29 64 0 111 52 111 117 0 108-86 182-170 231z" fill="none" stroke="#20B6A7" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M256 165v154M179 242h154" fill="none" stroke="#FFFFFF" stroke-width="42" stroke-linecap="round"/>
+  <path d="M144 405c75-24 153-20 224 13" fill="none" stroke="#34C759" stroke-width="24" stroke-linecap="round"/>
+</svg>

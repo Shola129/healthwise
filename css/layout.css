@@ -72,16 +72,17 @@
 .quick-start__item small { margin-top: 2px; color: var(--text-muted); font-size: .78rem; }
 
 .site-footer { position: relative; isolation: isolate; overflow: hidden; background: #123B79; border-top: 1px solid #244D88; padding: var(--space-6) var(--space-4) var(--space-5); color: #DCE8FA; font-size: .9rem; margin-top: auto; }
-.site-footer::before { content: ""; position: absolute; z-index: 0; inset: -20px; background: url("../assets/images/healthwise-logo.png") center / min(720px, 76vw) auto no-repeat; opacity: .14; filter: blur(5px); mix-blend-mode: screen; pointer-events: none; }
+.site-footer::before { content: ""; position: absolute; z-index: 0; inset: 0; background: linear-gradient(135deg, rgba(29,78,216,.28), transparent 55%); pointer-events: none; }
 .footer-inner, .footer-bottom { position: relative; z-index: 1; }
 .footer-inner { max-width: var(--max-width); margin: 0 auto; display: grid; gap: var(--space-5); grid-template-columns: 1fr; }
-.footer-brand { display: inline-flex; width: fit-content; padding: 8px 12px; margin-bottom: var(--space-3); border-radius: 12px; background: rgba(255, 255, 255, .94); }
-.footer-logo { display: block; width: min(260px, 65vw); height: auto; }
+.footer-brand { display: inline-flex; width: fit-content; margin-bottom: var(--space-3); border-radius: 12px; }
+.footer-logo { display: block; width: min(250px, 72vw); height: auto; }
 .footer-col h4 { font-size: .95rem; margin-bottom: var(--space-3); color: #FFFFFF; }
 .footer-col ul { list-style: none; padding: 0; margin: 0; }
 .footer-col li { margin-bottom: var(--space-2); }
 .footer-col a:not(.footer-brand) { color: #DCE8FA; }
-.footer-col a:not(.footer-brand):hover { color: #FFFFFF; }
+.footer-col a:not(.footer-brand):hover { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
+.footer-col a:not(.footer-brand):focus-visible { outline-color: #FFFFFF; }
 .footer-bottom { max-width: var(--max-width); margin: var(--space-5) auto 0; padding-top: var(--space-4); border-top: 1px solid rgba(220, 232, 250, .28); font-size: .85rem; }
 .footer-disclaimer { font-size: .8rem; color: #C2D4F0; margin-top: var(--space-3); font-style: italic; }
 
